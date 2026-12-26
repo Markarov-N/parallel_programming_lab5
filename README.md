@@ -56,36 +56,3 @@
 
 При запуске на 16 потоках ускорение составило **1.85×** (View 1) и **1.81×** (View 2) — прироста относительно 8 потоков нет. Поскольку аппаратно доступно только 2 логических потока выполнения, дополнительные программные потоки не получают свободных вычислительных ресурсов и лишь создают накладные расходы на планировщик ОС и переключение контекста.
 
----
-
-## 4. Структура проекта
-
-| Файл | Назначение |
-|------|-----------|
-| `mandelbrotThread.cpp` | решение: обе декомпозиции + попоточный замер |
-| `run_experiments.sh` | прогон замеров → `results.csv`, `thread_times.csv` |
-| `make_graph.py` | построение графиков |
-| `results.csv` | сырые замеры ускорения |
-| `thread_times.csv` | сырые замеры времени каждого потока |
-| `speedup.png` | график ускорения S(p) |
-| `thread_times.png` | график времени каждого потока |
-
-Остальные файлы (`main.cpp`, `mandelbrotSerial.cpp`, `Makefile`, `common/`) — из оригинального репозитория, не изменены (кроме `#include <cstring>` в `main.cpp` для GCC 13).
-
----
-
-## 5. Сборка и запуск
-
-```bash
-git clone https://github.com/stanford-cs149/asst1.git
-cd asst1/prog1_mandelbrot_threads
-sed -i '1i #include <cstring>' main.cpp
-make
-
-DECOMP=0 ./mandelbrot -t 4 -v 2        # Block
-DECOMP=1 ./mandelbrot -t 4 -v 2        # Interleaved
-THREAD_TIMES=1 DECOMP=0 ./mandelbrot -t 4 -v 2   # per-thread times
-
-bash run_experiments.sh
-python3 make_graph.py
-```
